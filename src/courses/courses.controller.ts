@@ -1,5 +1,6 @@
 import { Controller, Get, Post, Param, Put, Body, HttpCode, Res, Delete, HttpStatus, ParseIntPipe, HttpException } from '@nestjs/common';
 import { CoursesService } from './courses.service'
+import { CreateCourseDTO } from './dto/create-course.dto'
 
 @Controller('courses')
 export class CoursesController {
@@ -8,7 +9,6 @@ export class CoursesController {
     @Get()
     findAll(@Res() response) {
         const course = response.json(this.courseService.findAll())
-
     }
 
     @Get(':id')
@@ -23,13 +23,12 @@ export class CoursesController {
     }
 
     @Post('')
-    create(@Body() body) {
-        return `Course name = ${body.name}`
+    create(@Body() createCourseDTO: CreateCourseDTO) {
+        return `Course name = ${createCourseDTO}`
     }
 
     @Put(':id')
-    edit(@Param('id') id: ParseIntPipe, @Body() body) {
-        console.log(body)
+    edit(@Param('id') id: ParseIntPipe, @Body() createCourseDTO: CreateCourseDTO) {
         return `${id} updated`
     }
 
